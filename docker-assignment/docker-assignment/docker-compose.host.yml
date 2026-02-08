@@ -1,0 +1,29 @@
+version: "3.9"
+services:
+  dns:
+    build: ./dns
+    container_name: dns
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    restart: unless-stopped
+
+  # DHCP needs special networking; host mode works in many labs
+  dhcp:
+    build: ./dhcp
+    container_name: dhcp
+    network_mode: "host"
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - INTERFACES=<REPLACE_WITH_NIC> # e.g., enp3s0
+    restart: unless-stopped
+
+  squid:
+    build: ./squid
+    container_name: squid
+    ports:
+      - "3128:3128"
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: "1.0"

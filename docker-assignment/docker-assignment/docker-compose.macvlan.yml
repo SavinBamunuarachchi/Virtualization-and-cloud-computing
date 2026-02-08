@@ -1,0 +1,42 @@
+version: "3.9"
+services:
+  dns:
+    build: ./dns
+    container_name: dns
+    networks:
+      lan:
+        ipv4_address: 192.168.8.132
+    restart: unless-stopped
+
+  dhcp:
+    build: ./dhcp
+    container_name: dhcp
+    networks:
+      lan:
+        ipv4_address: 192.168.8.200
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - INTERFACES=eth0
+    restart: unless-stopped
+
+  squid:
+    build: ./squid
+    container_name: squid
+    networks:
+      lan:
+        ipv4_address: 192.168.8.150
+    restart: unless-stopped
+    # Compose resource limits (best-effort; for strict limits use docker run)
+    mem_limit: 512m
+    cpus: "1.0"
+
+networks:
+  lan:
+    driver: macvlan
+    driver_opts:
+      parent: eth0   # CHANGE THIS to your actual NIC (e.g., enp3s0)
+    ipam:
+      config:
+        - subnet: 192.168.8.0/24
+          gateway: 192.168.8.1

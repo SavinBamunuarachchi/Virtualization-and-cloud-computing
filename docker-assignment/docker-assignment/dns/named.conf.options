@@ -1,0 +1,13 @@
+options {
+    directory "/var/cache/bind";
+
+    recursion yes;
+    allow-query { 192.168.8.0/24; 127.0.0.1; };
+
+    // Listen on all IPv4 interfaces, disable IPv6 for simplicity here
+    listen-on { any; };
+    listen-on-v6 { none; };
+
+    // Keep lab simple
+    dnssec-validation no;
+};

@@ -1,0 +1,5 @@
+// Authoritative zone for csne.vcct.com
+zone "csne.vcct.com" {
+    type master;
+    file "/etc/bind/db.csne.vcct.com";
+};
